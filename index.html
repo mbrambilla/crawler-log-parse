@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Link Checker Log to CSV</title>
+</head>
+
+<body style="padding: 1rem; margin: 0;">
+    <div class="container-md">
+        <h1>Link Checker Log to CSV</h1>
+
+        <p>Converts a link checker log file to a CSV file.</p>
+
+        <form style="margin-bottom: 2rem;">
+            <p>
+                <label for="logFile"><strong>Log File</strong></label>
+                <input id="logFile" type="file">
+            </p>
+            <button onclick="readLog()" type="button">Convert</button>
+            <button onclick="resetPage()" type="reset">Reset</button>
+        </form>
+
+        <h2>Output</h2>
+        <p>
+            <button onclick="copyCsv()" id="copyCsv" type="button" disabled>Copy</button>
+            <button onclick="downloadCsv()" id="downloadCsv" type="button" disabled>Download</button>
+        </p>
+        <div style="padding: 0 1rem; margin-bottom: 2rem; border: 1px solid #000; overflow-x: auto;">
+            <pre id="outputCsv"></pre>
+        </div>
+    </div>
+
+    <script src="logtocsv.js"></script>
+</body>
+
+</html>
