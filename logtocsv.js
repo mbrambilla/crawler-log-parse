@@ -40,6 +40,7 @@ function processLog(data) {
     let linkText = null;
     let errorCode = null;
     let slot = 0;
+    let endEntry = false;
 
     function resetLine() {
         //page = null;
@@ -47,6 +48,7 @@ function processLog(data) {
         linkText = null;
         errorCode = null;
         slot = 0;
+        endEntry = false;
     }
 
     csvHeader();
@@ -67,20 +69,28 @@ function processLog(data) {
             if (slot === 0) {
                 linkUrl = line;
             }
-            if (slot === 1 && line.startsWith('Link text:')) {
-                line = line.replace('Link text: ', '');
-                line = line.replace(/external.*.{1}$/, '');
-                linkText = line;
+            if (slot === 1) {
+                if (line.startsWith('Link text:')) {
+                    line = line.replace('Link text: ', '');
+                    line = line.replace(/external.*.{1}$/, '');
+                    linkText = line;
+                } else {
+                    linkText = '';
+                    line = line.replace('Error code ', '');
+                    errorCode = line;
+                    endEntry = true;
+                }
             }
-            if (slot === 2) {
+            if (!endEntry && slot === 2) {
                 line = line.replace('Error code ', '');
                 errorCode = line;
+                endEntry = true;
             }
         }
 
         slot++;
 
-        if (page !== null && slot === 3) {
+        if (page !== null && endEntry) {
             csvAppendLine(page, linkUrl, errorCode, linkText);
             resetLine();
         }
@@ -121,7 +131,7 @@ function csvAppendLine(page, linkUrl, errorCode, linkText) {
 }
 
 function csvHeader() {
-    const lineOutput = 'Page,Link URL,Error code,Link text,Fixed/Checked,New link,Note';
+    const lineOutput = 'Page,Link URL,Error code,Link text,Checked by,New link,Note';
     elemOutput.innerText += `${lineOutput}\n`;
 }
 
